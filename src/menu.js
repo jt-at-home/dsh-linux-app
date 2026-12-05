@@ -15,7 +15,9 @@ export function installMenu(actions) {
     {
       label: 'File',
       submenu: [
-        { label: 'Close Window', accelerator: 'CommandOrControl+W', click: actions.hide },
+        { label: 'New Window', accelerator: 'CommandOrControl+N', click: actions.newWindow },
+        { label: 'Close Window', accelerator: 'CommandOrControl+W', click: actions.closeWindow },
+        { label: 'Hide All Windows', click: actions.hideAllWindows },
         { label: 'Restart Host', accelerator: 'CommandOrControl+Shift+R', click: actions.restartHost },
         { type: 'separator' },
         { label: 'Quit', accelerator: 'CommandOrControl+Q', click: actions.quit },
@@ -48,6 +50,10 @@ export function installMenu(actions) {
 /** Flat menu opened by the in-window button, at the pointer. */
 export function createAppMenu(actions) {
   return Menu.buildFromTemplate([
+    { label: 'New Window', click: actions.newWindow },
+    { label: 'Close Window', click: actions.closeWindow },
+    { label: 'Hide All Windows', click: actions.hideAllWindows },
+    { type: 'separator' },
     { label: 'Restart Host', click: actions.restartHost },
     { type: 'separator' },
     { label: 'Reload', click: actions.reload },

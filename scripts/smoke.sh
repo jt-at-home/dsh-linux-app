@@ -17,6 +17,7 @@ trap cleanup EXIT
 
 export DSH_LINUX_APP_SMOKE=1
 export DSH_LINUX_APP_TRAY_HOST=1
+export DSH_LINUX_APP_SMOKE_MULTI=1
 export DSH_HOME="$tmp/home"
 export DSH_LINUX_APP_STATE_DIR="$tmp/state"
 export DSH_LINUX_APP_CONFIG_DIR="$tmp/config"
@@ -57,6 +58,8 @@ grep -q 'SMOKE: app-menu-ipc=true' "$out" || fail "the app-menu button did not r
 grep -q 'SMOKE: context-menu-emitted' "$out" || fail "context menu was not exercised"
 grep -q 'SMOKE: context-menu items=.*labels=Undo|Redo|Cut|Copy|Paste|Select All' "$out" || fail "context menu labels are wrong"
 grep -q 'SMOKE: zoom=1.25' "$out" || fail "zoom action did not run"
+grep -q 'SMOKE: multi-window count=2 distinct=true isolated=true' "$out" || fail "second window or its isolated partition is wrong"
+grep -q 'SMOKE: multi-window after-close=1' "$out" || fail "closing the second window did not leave the first"
 grep -q 'SMOKE: hidden-to-tray=true' "$out" || fail "closing the window did not hide it"
 
 grep -q '"zoom": 1.25' "$DSH_LINUX_APP_CONFIG_DIR/config.json" || fail "zoom was not persisted to config.json"

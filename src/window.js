@@ -58,16 +58,18 @@ export class AppWindow {
   #appOrigin
   #persistTimer
 
-  constructor({ config, show = true, iconPath, onInternalAction, onZoomChange, onBoundsChange }) {
+  constructor({ config, show = true, iconPath, onInternalAction, onZoomChange, onBoundsChange, partition = APP_PARTITION, bounds, persistBounds = true, maximize = config.window.maximized }) {
     this.#config = config
     this.#show = show
     this.#onInternalAction = onInternalAction
     this.#onZoomChange = onZoomChange
     this.#onBoundsChange = onBoundsChange
     this.#appOrigin = undefined
+    this.partition = partition
+    this.persistBounds = persistBounds
 
     this.win = new BrowserWindow({
-      ...restoredBounds(config),
+      ...(bounds ?? restoredBounds(config)),
       minWidth: 900,
       minHeight: 600,
       show: false,
@@ -78,7 +80,7 @@ export class AppWindow {
       webPreferences: {
         // Adds the in-window app-menu button; exposes no page API.
         preload: fileURLToPath(new URL('./preload-app.cjs', import.meta.url)),
-        partition: APP_PARTITION,
+        partition,
         contextIsolation: true,
         nodeIntegration: false,
         sandbox: true,
@@ -93,7 +95,7 @@ export class AppWindow {
     this.win.once('ready-to-show', () => {
       log('window: ready-to-show')
       if (!this.#show || this.win.isDestroyed()) return
-      if (this.#config.window.maximized) this.win.maximize()
+      if (maximize) this.win.maximize()
       this.win.show()
     })
 
@@ -102,10 +104,12 @@ export class AppWindow {
     this.win.on('move', scheduleBounds)
     this.win.on('resize', scheduleBounds)
     this.win.on('maximize', () => {
+      if (!this.persistBounds) return
       this.#config.window.maximized = true
       this.#onBoundsChange?.()
     })
     this.win.on('unmaximize', () => {
+      if (!this.persistBounds) return
       this.#config.window.maximized = false
       this.#schedulePersist()
     })
@@ -183,7 +187,7 @@ export class AppWindow {
 
   async loadApp(url) {
     this.#appOrigin = new URL(url).origin
-    await clearAuthCookies(session.fromPartition(APP_PARTITION), this.#appOrigin)
+    await clearAuthCookies(session.fromPartition(this.partition), this.#appOrigin)
     log(`window: loading ${url.replace(/token=[^&]+/, 'token=<redacted>')}`)
     await this.#load(url)
   }
@@ -221,7 +225,7 @@ export class AppWindow {
   /** Write the current geometry into the config object (caller saves it). */
   flushBounds() {
     clearTimeout(this.#persistTimer)
-    if (this.win.isDestroyed()) return
+    if (!this.persistBounds || this.win.isDestroyed()) return
     const maximized = this.win.isMaximized()
     this.#config.window.maximized = maximized
     if (!maximized) {

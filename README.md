@@ -16,6 +16,7 @@ than another browser tab.
 
 - [Why?](#why)
 - [Features](#features)
+- [Multiple windows](#multiple-windows)
 - [Prerequisites](#prerequisites)
 - [Install: AppImage](#install-appimage)
 - [Install: deb](#install-deb)
@@ -55,8 +56,9 @@ hundreds-of-megabytes runtime copy with a fork to maintain.
 
 ## Features
 
-- Dedicated window with tray; closing hides to the tray when the desktop
-  provides one, and minimizes otherwise so it can always be restored
+- One or more dedicated windows on the same Harness host, each with its own
+  independent workspace/session view; tray with left-click Open and a grouped
+  right-click menu
 - Owns the host: starts `dsh --profile web --port 0 --no-open` (`web` is dsh's
   default subcommand), reads the tokenized URL from stdout, and stops the host on
   quit
@@ -64,14 +66,34 @@ hundreds-of-megabytes runtime copy with a fork to maintain.
   stopped, so no orphan keeps listening on a port
 - Native right-click menu: Undo/Redo, Cut/Copy/Paste, Select All, Copy Image,
   Open Link in Browser, Copy Link Address
-- Compact app menu behind the **⋯** button: Restart Host, Reload, DevTools,
-  Zoom, About, Quit
+- Compact app menu behind the **⋯** button: New Window, Close Window, Hide All
+  Windows, Restart Host, Reload, DevTools, Zoom, About, Quit
 - Remembers window geometry and zoom; hidden login start with `--hidden`
 - Browser back/forward (including mouse buttons) never leaves the app; the
   pre-app history is cleared after each load
 - In-window error page with Retry when the host fails to start
 - Logs rotate at 1 MiB
 - AppImage and deb packaging
+
+## Multiple windows
+
+`Ctrl+N`, **⋯ → New Window**, or tray right-click → New Window opens another
+window on the same `dsh web` host. Each window gets its own Electron session
+partition, so it can show a different workspace and session independently;
+selections, drafts and cookies are not shared between windows. The host stays a
+single process, so there is no second server to manage.
+
+Tray behaviour:
+
+- **Left-click** shows/restores all windows.
+- **Right-click** → Open, New Window, Hide Windows, Restart Host, Quit.
+
+Closing one of several windows closes just that view. Closing the last window
+keeps the existing behaviour: hide to tray when available, otherwise minimize
+(or quit when `closeToTray` is false).
+
+Windows are not restored after a restart; only the primary window's geometry and
+the shared zoom are remembered.
 
 ## Prerequisites
 

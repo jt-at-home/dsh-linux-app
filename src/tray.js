@@ -7,7 +7,7 @@ import { log } from './log.js'
  * silently never show the item; the app must keep working, with a second launch
  * as the way back to the window.
  */
-export function createTray({ iconPaths, mode = 'auto', onOpen, onHide, onRestart, onQuit }) {
+export function createTray({ iconPaths, mode = 'auto', onOpen, onHide, onNewWindow, onRestart, onQuit }) {
   const iconFor = () => {
     if (mode === 'light') return iconPaths.light
     if (mode === 'dark') return iconPaths.dark
@@ -21,11 +21,14 @@ export function createTray({ iconPaths, mode = 'auto', onOpen, onHide, onRestart
     tray.setToolTip('DeepSeek Harness')
     tray.setContextMenu(Menu.buildFromTemplate([
       { label: 'Open DeepSeek Harness', click: onOpen },
-      { label: 'Hide Window', click: onHide },
+      { label: 'New Window', click: onNewWindow },
+      { label: 'Hide Windows', click: onHide },
+      { type: 'separator' },
       { label: 'Restart Host', click: onRestart },
       { type: 'separator' },
       { label: 'Quit DeepSeek Harness', click: onQuit },
     ]))
+    // Left-click is just the useful default: show the Harness windows.
     tray.on('click', onOpen)
 
     const followTheme = () => {
