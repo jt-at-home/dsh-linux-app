@@ -209,7 +209,7 @@ resolves `dsh` and its Node explicitly.
 ## Install: AppImage
 
 1. Complete the [prerequisites](#prerequisites) above.
-2. Download `DeepSeek-Harness-<version>-x86_64.AppImage` and `SHA256SUMS` from
+2. Download `dsh-linux-app-<version>-x86_64.AppImage` and `SHA256SUMS` from
    [Releases](https://github.com/jt-at-home/dsh-linux-app/releases), then verify
    the download:
    ```bash
@@ -219,7 +219,7 @@ resolves `dsh` and its Node explicitly.
    checksum file lists every asset.
 3. Make it executable:
    ```bash
-   chmod +x DeepSeek-Harness-<version>-x86_64.AppImage
+   chmod +x dsh-linux-app-<version>-x86_64.AppImage
    ```
 4. Install FUSE 2, which AppImages need to mount themselves:
    - Zorin 17 / Ubuntu 22.04: `sudo apt install libfuse2`
@@ -227,11 +227,11 @@ resolves `dsh` and its Node explicitly.
 
    Without root, extract instead:
    ```bash
-   APPIMAGE_EXTRACT_AND_RUN=1 ./DeepSeek-Harness-<version>-x86_64.AppImage
+   APPIMAGE_EXTRACT_AND_RUN=1 ./dsh-linux-app-<version>-x86_64.AppImage
    ```
 5. Run it:
    ```bash
-   ./DeepSeek-Harness-<version>-x86_64.AppImage
+   ./dsh-linux-app-<version>-x86_64.AppImage
    ```
 6. The AppImage does not install a menu entry by itself. Launch it from the
    file manager or pin it to your dock/taskbar after the first run. Login start

@@ -1,7 +1,7 @@
 {
   "name": "dsh-linux-app",
   "productName": "DeepSeek Harness",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "private": true,
   "description": "Unofficial Linux desktop app for the DeepSeek Harness Web UI",
   "type": "module",
@@ -69,7 +69,7 @@
       "syncDesktopName": true
     },
     "appImage": {
-      "artifactName": "DeepSeek-Harness-${version}-${arch}.AppImage"
+      "artifactName": "dsh-linux-app-${version}-${arch}.AppImage"
     },
     "asarUnpack": [
       "src/host-supervisor.mjs"
