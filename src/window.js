@@ -135,6 +135,18 @@ export class AppWindow {
       }
     })
 
+    // A desktop shell should not have a browser history: the entry before the
+    // app is about:blank or a pre-auth page, which looks like an empty
+    // workspace list when reached with the mouse back button.
+    this.win.webContents.on('did-finish-load', () => {
+      try {
+        this.win.webContents.navigationHistory.clear()
+        log('window: cleared navigation history')
+      } catch {
+        // Older Electron without navigationHistory.
+      }
+    })
+
     // Electron ships no default context menu; build one from Chromium's params.
     this.win.webContents.on('context-menu', (_event, params) => {
       const template = buildContextMenu(params, {

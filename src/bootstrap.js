@@ -16,6 +16,16 @@ const smoke = process.env.DSH_LINUX_APP_SMOKE === '1'
 // --hidden starts in the tray; used by the login autostart entry.
 const hidden = process.argv.includes('--hidden')
 const appIconPath = fileURLToPath(new URL('../assets/icon.png', import.meta.url))
+// A mouse's back/forward buttons must not walk out of the Harness SPA: the
+// previous history entry is the blank/pre-auth page, which looks like an empty
+// workspace list.
+app.on('app-command', (event, command) => {
+  if (command === 'browser-backward' || command === 'browser-forward') {
+    event.preventDefault()
+    log(`app: ignored ${command}`)
+  }
+})
+
 const trayIconPaths = {
   light: fileURLToPath(new URL('../assets/tray-light.png', import.meta.url)),
   dark: fileURLToPath(new URL('../assets/tray-dark.png', import.meta.url)),

@@ -67,6 +67,8 @@ hundreds-of-megabytes runtime copy with a fork to maintain.
 - Compact app menu behind the **⋯** button: Restart Host, Reload, DevTools,
   Zoom, About, Quit
 - Remembers window geometry and zoom; hidden login start with `--hidden`
+- Browser back/forward (including mouse buttons) never leaves the app; the
+  pre-app history is cleared after each load
 - In-window error page with Retry when the host fails to start
 - Logs rotate at 1 MiB
 - AppImage and deb packaging
