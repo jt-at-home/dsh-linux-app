@@ -66,8 +66,10 @@ hundreds-of-megabytes runtime copy with a fork to maintain.
   stopped, so no orphan keeps listening on a port
 - Native right-click menu: Undo/Redo, Cut/Copy/Paste, Select All, Copy Image,
   Open Link in Browser, Copy Link Address
-- Compact app menu behind the **⋯** button: New Window, Close Window, Hide All
-  Windows, Restart Host, Reload, DevTools, Zoom, About, Quit
+- Floating **⋯** button in the lower-right corner of the page: the app menu
+  (New Window, Close Window, Hide All Windows, Restart Host, Reload, DevTools,
+  Zoom, About, Quit). It covers the tray's Window/Restart/Quit actions plus the
+  in-window tools, and can be hidden with `appMenuButton: false`
 - Remembers window geometry and zoom; hidden login start with `--hidden`
 - Browser back/forward (including mouse buttons) never leaves the app; the
   pre-app history is cleared after each load
@@ -77,8 +79,11 @@ hundreds-of-megabytes runtime copy with a fork to maintain.
 
 ## Multiple windows
 
-`Ctrl+N`, **⋯ → New Window**, or tray right-click → New Window opens another
-window on the same `dsh web` host. Each window gets its own Electron session
+`Ctrl+N`, the floating **⋯** button (lower-right) → New Window, or tray
+right-click → New Window opens another window on the same `dsh web` host. The
+three routes are deliberately redundant: the button is discoverable, the tray
+works when the window is hidden, and `Ctrl+N` works even if the button is
+disabled. Each window gets its own Electron session
 partition, so it can show a different workspace and session independently;
 selections, drafts and cookies are not shared between windows. The host stays a
 single process, so there is no second server to manage.
