@@ -37,8 +37,19 @@ render() {
 }
 
 render "$tmp/blue.svg" 1024 848 assets/icon.png
-render "$tmp/white.svg" 64 56 assets/tray-light.png
-render "$tmp/dark.svg" 64 56 assets/tray-dark.png
+
+# Tray art is trimmed to a 1 px margin inside the 64 px canvas. Render from a
+# larger source first so the downscale to 64 stays crisp.
+render_tray() {
+  local svg=$1 out=$2
+  convert -background none -density 2400 "$svg" \
+    -resize 512x512 -trim +repage \
+    -resize 62x62 -gravity center -background none -extent 64x64 \
+    "PNG32:$out"
+  echo "wrote $out"
+}
+render_tray "$tmp/white.svg" assets/tray-light.png
+render_tray "$tmp/dark.svg" assets/tray-dark.png
 
 # Packaging icon set for electron-builder (hicolor sizes).
 mkdir -p build/icons

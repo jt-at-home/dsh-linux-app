@@ -25,6 +25,21 @@ for file in assets/icon.png assets/tray-light.png assets/tray-dark.png; do
   esac
 done
 
+# Tray art should sit tightly in its 64 px canvas: 1-2 px side margin, only the
+# artwork's own aspect ratio as vertical margin.
+for file in assets/tray-light.png assets/tray-dark.png; do
+  bbox="$(convert "$file" -alpha extract -format '%@' info:)"
+  if [[ ! "$bbox" =~ ^([0-9]+)x([0-9]+)\+([0-9]+)\+([0-9]+)$ ]]; then
+    fail "could not read the artwork bounds of $file: $bbox"
+  fi
+  width="${BASH_REMATCH[1]}"; height="${BASH_REMATCH[2]}"
+  x="${BASH_REMATCH[3]}"; y="${BASH_REMATCH[4]}"
+  (( width >= 60 )) || fail "$file artwork is too narrow ($bbox)"
+  (( height >= 44 )) || fail "$file artwork is too short ($bbox)"
+  (( x <= 2 )) || fail "$file has too much side padding ($bbox)"
+  (( y <= 10 )) || fail "$file has too much vertical padding ($bbox)"
+done
+
 # Colour variants: blue app icon, white and near-black tray marks.
 # Capture the histogram first: `convert | grep -q` can lose the race against
 # SIGPIPE, which pipefail would turn into a failure even on a match.
